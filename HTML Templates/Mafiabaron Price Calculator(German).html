@@ -1,0 +1,194 @@
+<!-- Germen Version  -->
+
+<html><head></head><body><div id="priceCalcContainer">
+    <div class="step active">
+      <div class="question">Wie ist die Tür verschlossen?</div>
+      <div class="options">
+        <button data-val="95">Zugefallene Tür: €95</button>
+        <button data-val="190">Verschlossene Tür: €190</button>
+      </div>
+    </div>
+
+    <div class="step ">
+      <div class="question">Ist es eine Sicherheits- oder Doppeltür?</div>
+      <div class="options">
+        <button data-val="45">Ja: +€45</button>
+        <button data-val="0">Nein</button>
+      </div>
+      <button class="backBtn">← Zurück</button>
+    </div>
+
+    <div class="step ">
+      <div class="question">Wird ein Fräser benötigt?</div>
+      <div class="options">
+        <button data-val="45">Ja: +€45</button>
+        <button data-val="0">Nein</button>
+      </div>
+      <button class="backBtn">← Zurück</button>
+    </div>
+
+    <div class="step ">
+      <div class="question">In welchem Bezirk befindet sich die Öffnung?</div>
+      <select id="districtSelect">
+        <option value="1010">Schlüsseldienst 1010 Wien</option><option value="1020">Schlüsseldienst 1020 Wien</option><option value="1030">Schlüsseldienst 1030 Wien</option><option value="1040">Schlüsseldienst 1040 Wien</option><option value="1050">Schlüsseldienst 1050 Wien</option><option value="1060">Schlüsseldienst 1060 Wien</option><option value="1070">Schlüsseldienst 1070 Wien</option><option value="1080">Schlüsseldienst 1080 Wien</option><option value="1090">Schlüsseldienst 1090 Wien</option><option value="1100">Schlüsseldienst 1100 Wien</option><option value="1110">Schlüsseldienst 1110 Wien</option><option value="1120">Schlüsseldienst 1120 Wien</option><option value="1130">Schlüsseldienst 1130 Wien</option><option value="1140">Schlüsseldienst 1140 Wien</option><option value="1150">Schlüsseldienst 1150 Wien</option><option value="1160">Schlüsseldienst 1160 Wien</option><option value="1170">Schlüsseldienst 1170 Wien</option><option value="1180">Schlüsseldienst 1180 Wien</option><option value="1190">Schlüsseldienst 1190 Wien</option><option value="1200">Schlüsseldienst 1200 Wien</option><option value="1210">Schlüsseldienst 1210 Wien</option><option value="1220">Schlüsseldienst 1220 Wien</option><option value="1230">Schlüsseldienst 1230 Wien</option>
+      </select>
+      <div class="note">Für die Bezirke 1120, 1130, 1140, 1230 wird eine zusätzliche Anfahrtsgebühr von €35 berechnet.</div>
+      <button class="backBtn">← Zurück</button>
+      <button class="nextBtn">Weiter →</button>
+    </div>
+
+    <div class="step ">
+      <div class="question">📌 Geschätzte Kosten:</div>
+      <div class="price">€0</div>
+      <div class="note">🎉 Vielen Dank! Dies ist Ihre ungefähre Preisspanne.</div>
+      <div class="note">🔍 Der endgültige Preis wird vor Ort vom Techniker berechnet.</div>
+      <button class="recalcBtn">🔄 Neu berechnen</button>
+      <button class="backBtn">← Zurück</button>
+    </div>
+  </div>
+
+<style>
+body, html { font-family: "Poppins", sans-serif; margin:0; padding:0; }
+#priceCalcContainer { max-width:550px; margin:30px auto; padding:25px; background:#fff; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.1);}
+.step { display:none; animation:fade 0.3s ease; }
+.step.active { display:block; }
+@keyframes fade { from {opacity:0;} to {opacity:1;} }
+.question { font-weight:600; font-size:20px; margin-bottom:15px; }
+.options button { display:block; width:100%; margin:8px 0; padding:14px; font-size:16px; border:2px solid #DBB600; border-radius:10px; background:white; cursor:pointer; transition:0.2s; }
+.options button:hover { background:#DBB600; color:#000; font-weight:600; }
+.backBtn, .nextBtn, .recalcBtn { background:#DBB600; border:none; border-radius:10px; color:#000; font-weight:600; padding:12px 24px; margin-top:15px; cursor:pointer; }
+select { width:100%; padding:12px; font-size:16px; border:2px solid #DBB600; border-radius:8px; }
+.price { font-size:22px; font-weight:700; color:#000; margin:15px 0; }
+.note { font-size:15px; color:#555; margin-top:10px; }
+</style>
+
+<script>
+(function(){
+const container = document.getElementById("priceCalcContainer");
+
+const districts = [
+  { name: "Schlüsseldienst 1010 Wien", value: "1010" },
+  { name: "Schlüsseldienst 1020 Wien", value: "1020" },
+  { name: "Schlüsseldienst 1030 Wien", value: "1030" },
+  { name: "Schlüsseldienst 1040 Wien", value: "1040" },
+  { name: "Schlüsseldienst 1050 Wien", value: "1050" },
+  { name: "Schlüsseldienst 1060 Wien", value: "1060" },
+  { name: "Schlüsseldienst 1070 Wien", value: "1070" },
+  { name: "Schlüsseldienst 1080 Wien", value: "1080" },
+  { name: "Schlüsseldienst 1090 Wien", value: "1090" },
+  { name: "Schlüsseldienst 1100 Wien", value: "1100" },
+  { name: "Schlüsseldienst 1110 Wien", value: "1110" },
+  { name: "Schlüsseldienst 1120 Wien", value: "1120" },
+  { name: "Schlüsseldienst 1130 Wien", value: "1130" },
+  { name: "Schlüsseldienst 1140 Wien", value: "1140" },
+  { name: "Schlüsseldienst 1150 Wien", value: "1150" },
+  { name: "Schlüsseldienst 1160 Wien", value: "1160" },
+  { name: "Schlüsseldienst 1170 Wien", value: "1170" },
+  { name: "Schlüsseldienst 1180 Wien", value: "1180" },
+  { name: "Schlüsseldienst 1190 Wien", value: "1190" },
+  { name: "Schlüsseldienst 1200 Wien", value: "1200" },
+  { name: "Schlüsseldienst 1210 Wien", value: "1210" },
+  { name: "Schlüsseldienst 1220 Wien", value: "1220" },
+  { name: "Schlüsseldienst 1230 Wien", value: "1230" }
+];
+
+let step = 1;
+let selections = { door:0, security:0, router:0, district:null };
+
+function calculateTotal(){
+  let total = 0;
+  total += selections.door||0;
+  total += selections.security||0;
+  total += selections.router||0;
+  if(["1120","1130","1140","1230"].includes(selections.district)) total += 35;
+  return total;
+}
+
+function render(){
+  const total = calculateTotal();
+  container.innerHTML = `
+    <div class="step ${step===1?'active':''}">
+      <div class="question">Wie ist die Tür verschlossen?</div>
+      <div class="options">
+        <button data-val="95">Zugefallene Tür: €95</button>
+        <button data-val="190">Verschlossene Tür: €190</button>
+      </div>
+    </div>
+
+    <div class="step ${step===2?'active':''}">
+      <div class="question">Ist es eine Sicherheits- oder Doppeltür?</div>
+      <div class="options">
+        <button data-val="45">Ja: +€45</button>
+        <button data-val="0">Nein</button>
+      </div>
+      <button class="backBtn">← Zurück</button>
+    </div>
+
+    <div class="step ${step===3?'active':''}">
+      <div class="question">Wird ein Fräser benötigt?</div>
+      <div class="options">
+        <button data-val="45">Ja: +€45</button>
+        <button data-val="0">Nein</button>
+      </div>
+      <button class="backBtn">← Zurück</button>
+    </div>
+
+    <div class="step ${step===4?'active':''}">
+      <div class="question">In welchem Bezirk befindet sich die Öffnung?</div>
+      <select id="districtSelect">
+        ${districts.map(d=>`<option value="${d.value}">${d.name}</option>`).join('')}
+      </select>
+      <div class="note">Für die Bezirke 1120, 1130, 1140, 1230 wird eine zusätzliche Anfahrtsgebühr von €35 berechnet.</div>
+      <button class="backBtn">← Zurück</button>
+      <button class="nextBtn">Weiter →</button>
+    </div>
+
+    <div class="step ${step===5?'active':''}">
+      <div class="question">📌 Geschätzte Kosten:</div>
+      <div class="price">€${total}</div>
+      <div class="note">🎉 Vielen Dank! Dies ist Ihre ungefähre Preisspanne.</div>
+      <div class="note">🔍 Der endgültige Preis wird vor Ort vom Techniker berechnet.</div>
+      <button class="recalcBtn">🔄 Neu berechnen</button>
+      <button class="backBtn">← Zurück</button>
+    </div>
+  `;
+
+  // Attach click handlers only after render
+  container.querySelectorAll(".options button").forEach(btn=>{
+    btn.onclick=()=> {
+      if(step===1) selections.door=parseInt(btn.dataset.val);
+      if(step===2) selections.security=parseInt(btn.dataset.val);
+      if(step===3) selections.router=parseInt(btn.dataset.val);
+      step = Math.min(step+1,5);
+      render();
+    };
+  });
+
+  container.querySelectorAll(".backBtn").forEach(b=>{
+    b.onclick=()=>{ step=Math.max(1,step-1); render(); };
+  });
+
+  const nextBtn = container.querySelector(".nextBtn");
+  if(nextBtn){
+    nextBtn.onclick=()=>{
+      selections.district = document.getElementById("districtSelect").value;
+      step=Math.min(step+1,5);
+      render();
+    };
+  }
+
+  const recalcBtn = container.querySelector(".recalcBtn");
+  if(recalcBtn){
+    recalcBtn.onclick=()=>{
+      selections={door:0,security:0,router:0,district:null};
+      step=1;
+      render();
+    };
+  }
+}
+
+// Start exactly at step 1
+render();
+})();
+</script>
+</body></html>
